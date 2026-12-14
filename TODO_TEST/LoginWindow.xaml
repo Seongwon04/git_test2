@@ -1,0 +1,74 @@
+<Window x:Class="TODO_TEST.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TODO_TEST - 로그인" Height="460" Width="420"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        Background="#F1F3F4" FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style x:Key="GoogleButton" TargetType="Button">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#3C4043" />
+            <Setter Property="BorderBrush" Value="#DADCE0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#F8F9FA" />
+                                <Setter TargetName="Root" Property="BorderBrush" Value="#C6C9CC" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#E8EAED" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.5" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="White" CornerRadius="8" Margin="32" Padding="32,36"
+            VerticalAlignment="Center">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="16" ShadowDepth="2" Opacity="0.12" />
+        </Border.Effect>
+        <StackPanel>
+            <TextBlock Text="TODO_TEST" FontSize="26" FontWeight="Bold" Foreground="#202124"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="계속하려면 로그인하세요" FontSize="14" Foreground="#5F6368"
+                       HorizontalAlignment="Center" Margin="0,8,0,32" />
+
+            <Button x:Name="GoogleLoginButton" Style="{StaticResource GoogleButton}"
+                    Click="GoogleLoginButton_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="G" FontSize="18" FontWeight="Bold" Foreground="#4285F4"
+                               VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <TextBlock Text="Google 계정으로 로그인" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <StackPanel x:Name="BusyPanel" Visibility="Collapsed" Margin="0,20,0,0">
+                <ProgressBar IsIndeterminate="True" Height="4" />
+                <TextBlock Text="브라우저에서 로그인을 완료해 주세요..." FontSize="12" Foreground="#5F6368"
+                           HorizontalAlignment="Center" Margin="0,10,0,0" />
+                <Button Content="취소" Click="CancelButton_Click" HorizontalAlignment="Center"
+                        Margin="0,10,0,0" Padding="16,4" Background="Transparent"
+                        BorderThickness="0" Foreground="#1A73E8" Cursor="Hand" />
+            </StackPanel>
+
+            <TextBlock x:Name="ErrorText" Visibility="Collapsed" Foreground="#D93025" FontSize="12"
+                       TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0" />
+        </StackPanel>
+    </Border>
+</Window>

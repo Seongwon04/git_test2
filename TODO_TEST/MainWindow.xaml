@@ -5,8 +5,34 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TODO_TEST"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+        Title="TODO_TEST" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="#DADCE0" BorderThickness="0,0,0,1"
+                Padding="20,12">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="로그아웃" Click="LogoutButton_Click"
+                        Padding="14,6" VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal">
+                    <Grid Width="40" Height="40">
+                        <Ellipse Fill="#E8EAED" />
+                        <Ellipse>
+                            <Ellipse.Fill>
+                                <ImageBrush x:Name="ProfileImage" Stretch="UniformToFill" />
+                            </Ellipse.Fill>
+                        </Ellipse>
+                    </Grid>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="NameText" FontSize="15" FontWeight="SemiBold" Foreground="#202124" />
+                        <TextBlock x:Name="EmailText" FontSize="12" Foreground="#5F6368" />
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Background="#F8F9FA">
+            <TextBlock x:Name="WelcomeText" FontSize="20" Foreground="#202124"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Grid>
+    </DockPanel>
 </Window>

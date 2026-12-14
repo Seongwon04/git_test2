@@ -1,17 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using TODO_TEST.Auth;
 
 namespace TODO_TEST
 {
@@ -20,9 +10,33 @@ namespace TODO_TEST
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        private readonly GoogleAuthService _auth;
+        private readonly GoogleLoginResult _login;
+
+        public MainWindow(GoogleAuthService auth, GoogleLoginResult login)
         {
             InitializeComponent();
+            _auth = auth;
+            _login = login;
+
+            GoogleUser user = login.User;
+            NameText.Text = user.Name;
+            EmailText.Text = user.Email;
+            WelcomeText.Text = string.Format("{0}님, 환영합니다!", user.Name ?? user.Email);
+
+            if (Uri.TryCreate(user.Picture, UriKind.Absolute, out Uri pictureUri))
+            {
+                ProfileImage.ImageSource = new BitmapImage(pictureUri);
+            }
+        }
+
+        private async void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            IsEnabled = false;
+            await _auth.SignOutAsync(_login.AccessToken);
+
+            new LoginWindow().Show();
+            Close();
         }
     }
 }
